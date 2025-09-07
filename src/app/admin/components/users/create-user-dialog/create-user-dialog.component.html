@@ -1,0 +1,56 @@
+<h1 mat-dialog-title class="d-flex justify-content-center p-2">Nuevo Usuario</h1>
+<div mat-dialog-content>
+
+    <form [formGroup]="user" class="row d-flex justify-content-center">
+            <mat-form-field appearance="fill" class="col-12 col-sm-9">
+                <mat-label>Nombre</mat-label>
+                <input matInput  formControlName="name" maxlength="60">
+                <mat-hint>{{user.controls.name.value?.length}} / 60</mat-hint>
+                <mat-error *ngIf="user.controls.name.hasError('required')">El campo es requerido</mat-error>
+                <mat-error *ngIf="user.controls.name.hasError('maxlengh')">Máximo 60 caracteres</mat-error>
+            </mat-form-field>  
+            <mat-form-field appearance="fill" class="col-12 col-sm-9">
+                <mat-label>Apellido Paterno</mat-label>
+                <input matInput  formControlName="lastname" maxlength="60">
+                <mat-hint>{{user.controls.lastname.value?.length}} / 60</mat-hint>
+                <mat-error *ngIf="user.controls.lastname.hasError('required')">El campo es requerido</mat-error>
+                <mat-error *ngIf="user.controls.lastname.hasError('maxlengh')">Máximo 60 caracteres</mat-error>
+            </mat-form-field> 
+            <mat-form-field appearance="fill" class="col-12 col-sm-9">
+                <mat-label>Apellido Materno</mat-label>
+                <input matInput  formControlName="second_lastname" maxlength="60">
+                <mat-hint>{{user.controls.second_lastname.value?.length}} / 60</mat-hint>
+                <mat-error *ngIf="user.controls.second_lastname.hasError('required')">El campo es requerido</mat-error>
+                <mat-error *ngIf="user.controls.second_lastname.hasError('maxlengh')">Máximo 60 caracteres</mat-error>
+            </mat-form-field>  
+            <mat-form-field appearance="fill" class="col-12 col-sm-9">
+                <mat-label>Email</mat-label>
+                <input matInput type="email" formControlName="email" maxlength="60">
+                <mat-hint>{{user.controls.email.value?.length}} / 60</mat-hint>
+                <mat-error *ngIf="user.controls.email.hasError('required')">El campo es requerido</mat-error>
+                <mat-error *ngIf="user.controls.email.hasError('email')">Ingrese una dirección de correo valida</mat-error>
+                <mat-error *ngIf="user.controls.email.hasError('pattern')">Solo letras minúsculas</mat-error>
+
+            </mat-form-field>  
+            <mat-form-field appearance="fill" class="col-12 col-sm-9">
+                <mat-label>Contraseña</mat-label>
+                <input matInput type="password" formControlName="password" minlength="5">
+                <mat-hint>{{user.controls.password.value?.length}} / mínimo 5 caractéres</mat-hint>
+                <mat-error *ngIf="user.controls.password.hasError('required')">El campo es requerido</mat-error>
+                <mat-error *ngIf="user.controls.password.hasError('minlength')">Mínimo 5 caracteres</mat-error>
+            </mat-form-field> 
+            <mat-form-field class="col-12 col-sm-9">
+                <mat-label>Rol</mat-label>
+                <mat-select formControlName="rol">
+                  <mat-option *ngFor="let rol of roles" [value]="rol.value">
+                    {{rol.description}}
+                  </mat-option>
+                </mat-select>
+            </mat-form-field>
+    </form>
+</div>
+<div mat-dialog-actions class=" d-flex justify-content-around p-2">
+  <button mat-raised-button (click)="cancelar()" class="bg-light text-dark">Cancelar</button>
+  <button mat-raised-button (click)="register()" class="bg-light text-dark" [disabled]="!user.valid">Registrar</button>
+
+</div>

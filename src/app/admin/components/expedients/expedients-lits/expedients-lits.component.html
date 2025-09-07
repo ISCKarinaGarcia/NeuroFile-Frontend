@@ -1,0 +1,81 @@
+<div class="main d-flex justify-content-center row ">
+    <div class="col-10 mt-2 d-flex justify-content-center align_items_center p-3 mt-2 mb-2">
+        <button mat-raised-button class="bg-light text-dark" routerLink="../expedientes/creacion" style="width: 210px; font-size: 18px;">
+            Nuevo Expediente
+        </button>
+    </div>
+        <div class="row d-flex justify-content-center p-2" style="width: 100%;">
+            <div class="col-12 col-md-3  d-flex justify-content-center align_items_center">
+                <mat-form-field>
+                    <mat-label>Nombres</mat-label>
+                    <input matInput type="text" name="" id="" [(ngModel)]="filters.name">
+                </mat-form-field>
+            </div>
+            <div class="col-12 col-md-3  d-flex justify-content-center align_items_center">
+                <mat-form-field>
+                    <mat-label>Apellido Paterno</mat-label>
+                    <input matInput type="text" name="" id="" [(ngModel)]="filters.lastname">
+                </mat-form-field>
+            </div>
+            <div class="col-12 col-md-3  d-flex justify-content-center align_items_center">
+                <mat-form-field>
+                    <mat-label>Apellido Materno</mat-label>
+                    <input matInput type="text" name="" id="" [(ngModel)]="filters.second_lastname">
+                </mat-form-field>
+            </div>
+            <div class="col-12 col-md-1 d-flex justify-content-center align_items_center">
+                <button mat-fab class="bg-light text-dark" (click)="search()">
+                    <mat-icon>search</mat-icon>
+                </button>
+            </div>
+        </div>  
+    <mat-card class="col-12 col-sm-11 col-md-11 mt-3">
+        <mat-card-title class="d-flex justify-content-center align_items_center p-3 mt-2 mb-2"><span style="font-size: 24px;">Expedientes</span></mat-card-title>
+        <mat-card-content>
+            <div class="table-responsive" *ngIf="expedients.length > 0">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Id</th>
+                                <th>Nombre</th>
+                                <th>Apellido Paterno</th>
+                                <th>Apellido Materno</th>
+                                <th>Fecha De Creación</th>
+                                <th>Ver</th>
+                                <th>Eliminar</th>
+                                <th>Exportar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let expedient of expedients; index as i">
+                                <td>{{expedient.id}}</td>
+                                <td>{{expedient.nombre}}</td>
+                                <td>{{expedient.apellido_paterno}}</td>
+                                <td>{{expedient.apellido_materno}}</td>
+                                <td>{{expedient.fecha_creacion}}</td>
+                                <td>
+                                    <button mat-fab class="bg-light text-dark" (click)="viewDetail(expedient.id)" matTooltip="Ver expediente">
+                                        <mat-icon>visibility</mat-icon>
+                                    </button>
+                                </td>
+                                <td>
+                                    <button mat-fab class="bg-light text-dark" (click)="deleteExpedient(expedient.id)" matTooltip="Eliminar expediente">
+                                        <mat-icon>delete</mat-icon>
+                                    </button>
+                                </td>
+                                <td>
+                                    <button mat-fab class="bg-danger" (click)="export(expedient.id)" matTooltip="Exportar expediente">
+                                        <mat-icon>picture_as_pdf</mat-icon>
+                                    </button>
+                                </td>
+
+                            </tr>
+                        </tbody>
+                    </table>
+            </div>
+            <div class="row d-flex justify-content-center" style="width: 100%;" *ngIf="expedients.length == 0">
+                <span style="font-size: 24px; font-weight: 500; display: flex; justify-content: center;">No existen resultados de busqueda</span>
+            </div>
+        </mat-card-content>
+    </mat-card>
+</div>

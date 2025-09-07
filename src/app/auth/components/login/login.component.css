@@ -1,0 +1,27 @@
+
+.main{
+    width: 100%;
+}
+
+form{
+    width: 100%;
+    display: flex;
+    padding: 18px;
+    margin-top: ;
+    justify-content: center;
+    flex-direction: column;
+}
+
+mat-form-field{
+    width:100%
+}
+
+img{
+    width: auto;
+    height: 180px;
+    margin: 30px;
+    border-radius: 100px;
+    box-shadow: 15px 15px 15px rgba(36, 67, 138, 0.3);
+}
+
+

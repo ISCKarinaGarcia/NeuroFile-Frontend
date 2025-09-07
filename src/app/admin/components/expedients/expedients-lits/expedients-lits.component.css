@@ -1,0 +1,18 @@
+.main{
+    width: 100%;
+
+}
+
+td{
+    text-align: center;
+}
+
+th{
+    text-align: center;
+    font-size: medium;
+    font-weight: 500;
+}
+
+mat-form-field{
+    width: 100%;
+}

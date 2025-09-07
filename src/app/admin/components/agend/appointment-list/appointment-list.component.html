@@ -1,0 +1,96 @@
+<div class="row">
+    <!--MAT CARD - MAIN CONTENT -->
+    <mat-card >
+        <mat-card-title class="d-flex justify-content-center p-2">Agenda</mat-card-title>
+        <mat-card-content>
+            <!--FILTERS-->
+            <div class="row d-flex justify-content-center mt-2" style="width: 100%;">
+                <div class="col-10 col-md-3">
+                    <mat-form-field>
+                        <mat-label>Desde</mat-label>
+                        <input matInput [matDatepicker]="picker" [formControl]="filter.start_date">
+                        <mat-hint>MM/DD/AAAA</mat-hint>
+                        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                        <mat-datepicker #picker></mat-datepicker>
+                    </mat-form-field>               
+                </div>
+                <div class="col-10 col-md-3">
+                    <mat-form-field>
+                        <mat-label>Hasta</mat-label>
+                        <input matInput [matDatepicker]="picker1" [formControl]="filter.end_date">
+                        <mat-hint>MM/DD/AAAA</mat-hint>
+                        <mat-datepicker-toggle matIconSuffix [for]="picker1"></mat-datepicker-toggle>
+                        <mat-datepicker #picker1></mat-datepicker>
+                    </mat-form-field>  
+                </div>
+                <div class="col-10 col-md-3">
+                    <mat-form-field>
+                        <mat-label>Asistenica</mat-label>
+                        <mat-select [formControl]="filter.asistence">
+                          <mat-option *ngFor="let option of asistenceOptions" [value]="option.value">
+                            {{option.description}}
+                          </mat-option>
+                        </mat-select>
+                      </mat-form-field>
+                </div>
+                <div class="col-12 col-md-2 d-flex justify-content-center ">
+                    <button mat-fab (click)="search()" class="bg-light text-dark">
+                        <mat-icon>search</mat-icon>
+                    </button>
+                </div>
+            </div>
+            <!--APPOINMENT LIST-->
+            <div class="row d-flex justify-content-center mt-4" style="width: 100%;">
+                <div class="col-12 col-md-10 d-flex justify-content-md-center"  *ngIf="appoinments.length > 0">
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Id</th>
+                                    <th>Paciente</th>
+                                    <th>Fecha</th>
+                                    <th>Asistencia</th>
+                                    <th>Marcar Asistencia</th>
+                                    <th>Marcar Falta</th>
+                                    <th>Expediente</th>
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let date of appoinments; index as i">
+                                    <td>{{date.id}}</td>
+                                    <td>{{date.nombre}} {{date.apellido_paterno}} {{date.apellido_materno}}</td>
+                                    <td>{{date.fecha}}</td>
+                                    <td *ngIf="date.asistencia == 1">Asistió</td>
+                                    <td *ngIf="date.asistencia == 0">Faltó</td>
+                                    <td *ngIf="date.asistencia == -1">Pendiente</td>
+
+                                    <td>
+                                        <button mat-fab class="bg-light text-dark" (click)="confirmAsistence(date.id)">
+                                            <mat-icon>check</mat-icon>
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button mat-fab class="bg-light text-dark" (click)="confirmLack(date.id)">
+                                            <mat-icon>close</mat-icon>
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <button mat-fab class="bg-light text-dark"  (click)="redirect(date.id_expediente)">
+                                            <mat-icon>description</mat-icon>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-12 d-flex justify-content-center mt-2 p-2 text-align-justify" *ngIf="appoinments.length == 0">
+                    <span style="font-size: 22px; font-weight: 500;">No existen citas  con las caractéristicas de busqueda</span>
+                </div>
+            </div>
+
+        </mat-card-content>
+    </mat-card>
+
+</div>

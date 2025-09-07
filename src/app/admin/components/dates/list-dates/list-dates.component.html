@@ -1,0 +1,80 @@
+<div class="row d-flex justify-content-center">
+    <div class="col-12 d-flex justify-content-center mt-2 p-2">
+      <button mat-raised-button  (click)="openDialogNewDate('500','500')" matTooltip="Registrar nueva cita">
+        Nueva Cita
+      </button>
+    </div>
+    <div class="col-12 col-md-10 mt-3">
+      <mat-card>
+        <mat-card-title class="row d-flex justify-content-center p-2" style="font-size: 24px; font-weight: 500;">Citas</mat-card-title>
+        <div class="row d-flex justify-content-md-center p-2 mb-2">
+          <div class="col-12 col-md-5 d-flex justify-content-center">
+            <mat-form-field>
+              <mat-label>Desde</mat-label>
+              <input matInput [matDatepicker]="picker2"  [(ngModel)]="dates_filter.start_date">
+              <mat-hint>mm/dd/aaaa</mat-hint>
+              <mat-datepicker-toggle matIconSuffix [for]="picker2"></mat-datepicker-toggle>
+              <mat-datepicker #picker2></mat-datepicker>
+            </mat-form-field>  
+          </div>
+          <div class="col-12 col-md-5 d-flex justify-content-center">
+            <mat-form-field>
+              <mat-label>Hasta</mat-label>
+              <input matInput [matDatepicker]="picker3"  [(ngModel)]="dates_filter.end_date">
+              <mat-hint>mm/dd/aaaa</mat-hint>
+              <mat-datepicker-toggle matIconSuffix [for]="picker3"></mat-datepicker-toggle>
+              <mat-datepicker #picker3></mat-datepicker>
+            </mat-form-field>  
+          </div>
+          <div class="col-12 col-md-2 d-flex justify-content-center">
+            <button mat-fab class="bg-light text-dark" (click)="search()" matTooltip="Buscar">
+              <mat-icon>search</mat-icon>
+            </button>
+          </div>
+        </div>
+        <mat-card-content>
+          <div class="table-responsive" *ngIf="dates.length > 0">
+            <table class="table table-hover">
+              <thead>
+                <tr>
+                  <th>Id</th>
+                  <th>Fecha</th>
+                  <th>Estatus</th>
+                  <th>Confirmar</th>
+                  <th>Cancelar</th>
+                  <th>Eliminar</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let date of dates; index as i">
+                    <td>{{date.id}}</td>
+                    <td>{{date.fecha}}</td>
+                    <td *ngIf="date.estatus == true" class="text-success">Confirmada</td>
+                    <td *ngIf="date.estatus == false" class="text-danger">Cancelada</td>
+
+                    <td>
+                        <button mat-fab class="bg-light text-dark" (click)="confirmDate(date.id)" matTooltip="Confirmar cita">
+                            <mat-icon>check</mat-icon>
+                        </button>
+                    </td>
+                    <td>
+                        <button mat-fab class="bg-light text-dark" (click)="cancelDate(date.id)" matTooltip="Cancelar cita">
+                            <mat-icon>close</mat-icon>
+                        </button>
+                    </td>
+                    <td>
+                        <button mat-fab class="bg-light text-dark" (click)="deleteDate(date.id)" matTooltip="Eliminar cita">
+                            <mat-icon>delete</mat-icon>
+                        </button>
+                    </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="col-12 d-flex justify-content-center mt-2 p-2" *ngIf="dates.length == 0">
+            <span style="font-size: 22px; font-weight: 500;">No existen citas registradas</span>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+</div>

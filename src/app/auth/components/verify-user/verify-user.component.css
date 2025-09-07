@@ -1,0 +1,17 @@
+.main{
+    width: 100%;
+}
+
+mat-form-field{
+    width: 100%;
+}
+mat-card-title{
+    font-size: 22px;
+    font-weight: 500;
+}
+
+#logo{
+    width: 250px;
+    height: 220px;
+    
+}

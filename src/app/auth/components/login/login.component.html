@@ -1,0 +1,40 @@
+
+
+<div class="main row d-flex justify-content-center">
+    <div class="col-12 d-flex justify-content-center">
+        <img src="../../../../assets/images/Expedientes_clinicos.png" alt="" class="img-fluid">
+    </div>
+    <div class="col-11 col-sm-8 col-md-8 col-lg-8 d-flex justify-content-center">
+        <mat-card>
+            <mat-card-title class="d-flex justify-content-center align-items-center mt-2 mb-2 p-2" style="font-size: 26px;">Bienvenido</mat-card-title>
+            <mat-card-content>
+                <form [formGroup]="user">
+                    <div class="col-8">
+                        
+                            <label>Email</label>
+                            <input matInput formControlName="email" class="inp-email">
+                            <mat-error *ngIf="user.controls.email.hasError('required')">El campo es requerido</mat-error>
+                            <mat-error *ngIf="user.controls.email.hasError('email')">Ingrese un correo valido</mat-error>
+                            <mat-error *ngIf="user.controls.email.hasError('pattern')">Solo letras minúsculas</mat-error>
+
+                       
+                    </div>
+                    <div class="col-8">
+                        
+                            <label>Password</label>
+                            <input type="password" matInput formControlName="password">
+                            <mat-error *ngIf="user.controls.password.hasError('required')">El campo es requerido</mat-error>
+                          
+                    </div>
+                </form>
+                <div  style="width: 100%; padding: 5px;">
+                    <a routerLink="/auth/verify-user" style="text-decoration: none;" class="row d-flex justify-content-center">¿Olvidaste tu contraseña?</a>
+                </div>
+            </mat-card-content>
+            <mat-card-actions class="d-flex justify-content-center align-items-center p-4">
+                <button mat-raised-button class="bg-light text-dark" (click)="login()" style="width: 220px; font-size: 20px;" [disabled]="user.status == 'INVALID' ">Iniciar Sesion</button>
+            </mat-card-actions>
+        </mat-card>
+    </div>
+
+</div>

@@ -1,0 +1,832 @@
+<div class="main d-flex row justify-content-center">
+  <mat-card class="col-12">
+    <mat-card-title class="d-flex justify-content-center p-3" style="font-size: 28px;">Nuevo Expediente</mat-card-title>
+    <!--STRAT FORM-->
+    <mat-card-content>
+      <!--START MAIN STEPPER-->
+      <mat-stepper orientation="vertical" [linear]="false" #stepper>
+        <!--PATIENT FORM-->
+        <mat-step [stepControl]="expedient">
+          <form [formGroup]="expedient">
+            <ng-template matStepLabel>Paciente</ng-template>
+            <div class="row">
+              <div class="col-12 col-md-3 col-lg-3">
+                <mat-form-field>
+                  <mat-label>Nombres</mat-label>
+                  <input matInput formControlName="name"  maxlength="60">
+                  <mat-hint>{{expedient.controls.name.value?.length}}/60</mat-hint>
+                  <mat-error *ngIf="expedient.controls.name.hasError('required') && expedient.controls.name.touched == true">El campo es requerido</mat-error>
+                  <mat-error *ngIf="expedient.controls.name.hasError('mexlength') && expedient.controls.name.touched == true">Máximo 60 caractéres</mat-error>
+                  <mat-error *ngIf="expedient.controls.name.hasError('pattern') && expedient.controls.name.touched == true">Solo caractéres alfabéticos</mat-error>
+                </mat-form-field>
+              </div>
+              <div class="col-12 col-md-3 col-lg-3">
+                <mat-form-field>
+                  <mat-label>Apellido Paterno</mat-label>
+                  <input matInput formControlName="lastname" required maxlength="60">
+                  <mat-hint>{{expedient.controls.lastname.value?.length}}/60</mat-hint>
+                  <mat-error *ngIf="expedient.controls.lastname.hasError('required') && expedient.controls.lastname.touched">El campo es requerido</mat-error>
+                  <mat-error *ngIf="expedient.controls.lastname.hasError('mexlength') && expedient.controls.lastname.touched">Máximo 60 caractéres</mat-error>
+                  <mat-error *ngIf="expedient.controls.lastname.hasError('pattern') && expedient.controls.lastname.touched">Solo caractéres
+                    alfabéticos</mat-error>
+
+                </mat-form-field>
+              </div>
+              <div class="col-12 col-md-3 col-lg-3">
+                <mat-form-field>
+                  <mat-label>Apellido Materno</mat-label>
+                  <input matInput formControlName="second_lastname" required maxlength="60">
+                  <mat-hint>{{expedient.controls.second_lastname.value?.length}}/60</mat-hint>
+                  <mat-error *ngIf="expedient.controls.second_lastname.hasError('required') && expedient.controls.second_lastname.touched">El campo es
+                    requerido</mat-error>
+                  <mat-error *ngIf="expedient.controls.second_lastname.hasError('mexlength') && expedient.controls.second_lastname.touched">Máximo 60
+                    caractéres</mat-error>
+                  <mat-error *ngIf="expedient.controls.second_lastname.hasError('pattern') && expedient.controls.second_lastname.touched">Solo caractéres
+                    alfabéticos</mat-error>
+
+                </mat-form-field>
+              </div>
+              <div class="col-12 col-md-3 col-lg-3">
+                <mat-form-field>
+                  <mat-label>Edad</mat-label>
+                  <input matInput formControlName="age" required maxlength="3">
+                  <mat-hint>{{expedient.controls.age.value?.length}}/3</mat-hint>
+                  <mat-error *ngIf="expedient.controls.age.hasError('required') && expedient.controls.age.touched">El campo es requerido</mat-error>
+                  <mat-error *ngIf="expedient.controls.age.hasError('mexlength') &&  expedient.controls.age.touched">Máximo 60 caractéres</mat-error>
+                  <mat-error *ngIf="expedient.controls.age.hasError('pattern') && expedient.controls.age.touched">Solo caractéres numéricos</mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-12 col-md-3 col-lg-3">
+                <mat-form-field>
+                  <mat-label>Direccion</mat-label>
+                  <input matInput formControlName="address" required maxlength="60">
+                  <mat-hint>{{expedient.controls.address.value?.length}}/60</mat-hint>
+                  <mat-error *ngIf="expedient.controls.address.hasError('required') && expedient.controls.address.touched">El campo es requerido</mat-error>
+                  <mat-error *ngIf="expedient.controls.address.hasError('mexlength') && expedient.controls.address.touched">Máximo 60 caractéres</mat-error>
+                  <mat-error *ngIf="expedient.controls.address.hasError('pattern') && expedient.controls.address.touched">Solo caractéres alfabéticos</mat-error>
+
+                </mat-form-field>
+              </div>
+              <div class="col-12 col-md-3 col-lg-3">
+                <mat-form-field>
+                  <mat-label>Teléfono</mat-label>
+                  <input matInput formControlName="phone" maxlength="12">
+                  <mat-hint>{{expedient.controls.phone.value?.length}}/12</mat-hint>
+                  <mat-error *ngIf="expedient.controls.phone.hasError('mexlength') && expedient.controls.phone.touched">Máximo 60 caractéres</mat-error>
+                  <mat-error *ngIf="expedient.controls.phone.hasError('pattern') && expedient.controls.phone.touched">Solo caractéres
+                    numéricos</mat-error>
+
+                </mat-form-field>
+              </div>
+              <div class="col-12 col-md-3 col-lg-3">
+                <mat-form-field>
+                  <mat-label>Ocupación</mat-label>
+                  <input matInput formControlName="ocupation" required maxlength="60">
+                  <mat-hint>{{expedient.controls.ocupation.value?.length}}/60</mat-hint>
+                  <mat-error *ngIf="expedient.controls.ocupation.hasError('required') && expedient.controls.ocupation.touched ">El campo es
+                    requerido</mat-error>
+                  <mat-error *ngIf="expedient.controls.ocupation.hasError('mexlength') && expedient.controls.ocupation.touched">Máximo 60
+                    caractéres</mat-error>
+                  <mat-error *ngIf="expedient.controls.ocupation.hasError('pattern') && expedient.controls.ocupation.touched">Solo caractéres
+                    alfabéticos</mat-error>
+
+                </mat-form-field>
+              </div>
+              <div class="col-12 col-md-3 col-lg-3">
+                <mat-form-field>
+                  <mat-label>Sexo</mat-label>
+                  <mat-select formControlName="sex">
+                    <mat-option *ngFor="let sex of sex_options" [value]="sex.value">
+                      {{sex.description}}
+                    </mat-option>
+                  </mat-select>
+                  <mat-error *ngIf="expedient.controls.sex.value?.length == 0 && expedient.controls.sex.touched">El campo es requerido</mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+            <div>
+              <button mat-button matStepperNext>Siguiente</button>
+            </div>
+          </form>
+        </mat-step>
+        <!--EXPEDIENT FORM-->
+        <!--REASON OF CONSULTATIONS-->
+        <mat-step [stepControl]="expedient">
+          <form [formGroup]="expedient">
+            <ng-template matStepLabel>Motivo De Consulta</ng-template>
+            <div class="row">
+              <div class="col-12 col-md-12 col-lg-12">
+                <mat-form-field>
+                  <mat-label>Motivo de consulta</mat-label>
+                  <textarea matInput rows="8" formControlName="reason_of_consultation" required
+                    maxlength="1000"></textarea>
+                  <mat-hint>{{expedient.controls.reason_of_consultation.value?.length}}/1000</mat-hint>
+                  <mat-error *ngIf="expedient.controls.reason_of_consultation.hasError('required')">El campo es
+                    requerido</mat-error>
+                  <mat-error *ngIf="expedient.controls.reason_of_consultation.hasError('mexlength')">Máximo 1000
+                    caractéres</mat-error>
+                  <mat-error *ngIf="expedient.controls.reason_of_consultation.hasError('pattern')">Solo caractéres
+                    alfanuméricos</mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+            <div>
+              <button mat-button matStepperNext>Siguiente</button>
+            </div>
+          </form>
+        </mat-step>
+        <!--CIRCUNSTANCE OF APPARENCE-->
+        <mat-step [stepControl]="expedient">
+          <form [formGroup]="expedient">
+            <ng-template matStepLabel>Circunstancias De Aaparición</ng-template>
+            <div class="row">
+              <div class="col-12 col-md-12 col-lg-12">
+                <mat-form-field>
+                  <mat-label>Circunstancias de aparición</mat-label>
+                  <textarea matInput rows="8" formControlName="circunstances_of_appearance" required
+                    maxlength="1000"></textarea>
+                  <mat-hint>{{expedient.controls.circunstances_of_appearance.value?.length}}/1000</mat-hint>
+                  <mat-error *ngIf="expedient.controls.circunstances_of_appearance.hasError('required')">El campo es
+                    requerido</mat-error>
+                  <mat-error *ngIf="expedient.controls.circunstances_of_appearance.hasError('mexlength')">Máximo 1000
+                    caractéres</mat-error>
+                  <mat-error *ngIf="expedient.controls.circunstances_of_appearance.hasError('pattern')">Solo caractéres
+                    alfanuméricos</mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+            <div>
+              <button mat-button matStepperNext>Siguiente</button>
+            </div>
+          </form>
+        </mat-step>
+        <!--SINTOMS-->
+        <mat-step [stepControl]="expedient">
+          <form [formGroup]="expedient">
+            <ng-template matStepLabel>Sintomas</ng-template>
+            <!--SINTOMS INPUT-->
+            <div class="row d-flex">
+              <div class="col-9 col-md-10 col-lg-10">
+                <mat-form-field>
+                  <mat-label>Sintomas</mat-label>
+                  <input matInput [formControl]="sintoms_control" required maxlength="50">
+                  <mat-hint>{{sintoms_control.value?.length}}/50</mat-hint>
+                  <mat-error *ngIf="sintoms_control.hasError('required') && sintoms_control.touched">El campo es
+                    requerido</mat-error>
+                  <mat-error *ngIf="sintoms_control.hasError('mexlength')  && sintoms_control.touched">Máximo 50
+                    caractéres</mat-error>
+                  <mat-error *ngIf="sintoms_control.hasError('pattern')  && sintoms_control.touched">Solo caractéres
+                    alfabéticos</mat-error>
+                </mat-form-field>
+              </div>
+              <div class="col-2 col-md-2">
+                <button mat-fab class="bg-light text-dark" [disabled]="sintoms_control.value == '' "
+                  (click)="addItemToControlArray('sintoms',['sintom'],[sintoms_control])">
+                  <mat-icon>add</mat-icon>
+                </button>
+              </div>
+            </div>
+            <!--SINTOMS ENABLE SHOW ARRAY SECTION-->
+            <div class="row d-flex justify-content-between mt-2">
+              <div class="col-12 col-md-6 d-flex justify-content-center">
+                <span>{{expedient.controls.sintoms.value.length}} sintomas agregados.</span>
+              </div>
+              <div class="col-12 col-md-6 d-flex justify-content-center">
+                <mat-checkbox [disabled]="expedient.controls.sintoms.length == 0" [checked]="showSintoms == true"
+                  (change)="showSintoms = !showSintoms">Mostrar sintomas</mat-checkbox>
+              </div>
+            </div>
+            <!--SINTOMS ARRAY SECTION-->
+            <ng-container formArrayName="sintoms"
+              *ngIf="(expedient.controls.sintoms.length > 0) && showSintoms == true">
+              <mat-card style="width: 100%; max-height: 250px!important; overflow: auto;">
+                <mat-card-title class="mt-2 d-flex justify-content-center align-items-center">Sintomas
+                  Agregados</mat-card-title>
+                <mat-card-content class="mt-4 p-2">
+                  <div class="row d-flex justify-content-around align-items-center"
+                    *ngFor="let control of this.expedient.controls.sintoms.controls;index as i" [formGroupName]="i">
+                    <div class="col-8 d-flex justify-content-center">
+                      <mat-form-field appearance="fill">
+                        <mat-label>Sintoma {{i+1}}</mat-label>
+                        <input type="text" matInput placeholder="" formControlName="sintom" maxlength="50">
+                        <mat-hint>{{getWrotenLength('sintoms','sintom',i)}}/50</mat-hint>
+                        <mat-error *ngIf="hasError('sintoms','sintom',i,'required')">El campo es requerido</mat-error>
+                        <mat-error *ngIf="hasError('sintoms','sintom',i,'pattern')">Solo caraceteres
+                          alfabéticos</mat-error>
+                        <mat-error *ngIf="hasError('sintoms','sintom',i,'maxlengh')">Máximo 50 caractéres</mat-error>
+                      </mat-form-field>
+                    </div>
+                    <div class="col-2 col-md-2 d-flex justify-content-center align-items-center">
+                      <button mat-fab color="warn"
+                        (click)="deleteItemFromArray(i,'sintoms')"><mat-icon>delete</mat-icon>
+                      </button>
+                    </div>
+                  </div>
+                </mat-card-content>
+              </mat-card>
+            </ng-container>
+            <div>
+              <button mat-button matStepperNext>Siguiente</button>
+            </div>
+          </form>
+        </mat-step>
+        <!--PHYSICAL DESCRIPTION-->
+        <mat-step [stepControl]="expedient">
+          <form [formGroup]="expedient">
+            <ng-template matStepLabel>Descripcion Física</ng-template>
+            <div class="row">
+              <div class="col-12 col-md-12 col-lg-12">
+                <mat-form-field>
+                  <mat-label>Descripción Física</mat-label>
+                  <textarea matInput rows="8" formControlName="physical_description" required
+                    maxlength="1000"></textarea>
+                  <mat-hint>{{expedient.controls.physical_description.value?.length}}/1000</mat-hint>
+                  <mat-error *ngIf="expedient.controls.physical_description.hasError('required')">El campo es
+                    requerido</mat-error>
+                  <mat-error *ngIf="expedient.controls.physical_description.hasError('mexlength')">Máximo 1000
+                    caractéres</mat-error>
+                  <mat-error *ngIf="expedient.controls.physical_description.hasError('pattern')">Solo caractéres
+                    alfanuméricos</mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+            <div>
+              <button mat-button matStepperNext>Siguiente</button>
+            </div>
+          </form>
+        </mat-step>
+        <!--DEMAND OF TREATMENT-->
+        <mat-step [stepControl]="expedient">
+          <form [formGroup]="expedient">
+            <ng-template matStepLabel>Demanda De Tratamiento</ng-template>
+            <div class="row">
+              <div class="col-12 col-md-12 col-lg-12">
+                <mat-form-field>
+                  <mat-label>Demanda de tratamiento</mat-label>
+                  <textarea matInput rows="8" formControlName="demand_of_treatment" required
+                    maxlength="1000"></textarea>
+                  <mat-hint>{{expedient.controls.demand_of_treatment.value?.length}}/1000</mat-hint>
+                  <mat-error *ngIf="expedient.controls.demand_of_treatment.hasError('required')">El campo es
+                    requerido</mat-error>
+                  <mat-error *ngIf="expedient.controls.demand_of_treatment.hasError('mexlength')">Máximo 1000
+                    caractéres</mat-error>
+                  <mat-error *ngIf="expedient.controls.demand_of_treatment.hasError('pattern')">Solo caractéres
+                    alfanuméricos</mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+            <div>
+              <button mat-button matStepperNext>Siguiente</button>
+            </div>
+          </form>
+        </mat-step>
+        <!--SCHOOL AREA-->
+        <mat-step [stepControl]="expedient">
+          <form [formGroup]="expedient">
+            <ng-template matStepLabel>Área Escolar</ng-template>
+            <div class="row">
+              <div class="col-12 col-md-12 col-lg-12">
+                <mat-form-field>
+                  <mat-label>Área escolar</mat-label>
+                  <textarea matInput rows="8" formControlName="school_area" required maxlength="1000"></textarea>
+                  <mat-hint>{{expedient.controls.school_area.value?.length}}/1000</mat-hint>
+                  <mat-error *ngIf="expedient.controls.school_area.hasError('required')">El campo es
+                    requerido</mat-error>
+                  <mat-error *ngIf="expedient.controls.school_area.hasError('mexlength')">Máximo 1000
+                    caractéres</mat-error>
+                  <mat-error *ngIf="expedient.controls.school_area.hasError('pattern')">Solo caractéres
+                    alfanuméricos</mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+            <div>
+              <button mat-button matStepperNext>Siguiente</button>
+            </div>
+          </form>
+        </mat-step>
+        <!--WORK AREA-->
+        <mat-step [stepControl]="expedient">
+          <form [formGroup]="expedient">
+            <ng-template matStepLabel>Área Laboral</ng-template>
+            <div class="row">
+              <div class="col-12 col-md-12 col-lg-12">
+                <mat-form-field>
+                  <mat-label>Área familiar</mat-label>
+                  <textarea matInput rows="8" formControlName="work_area" required maxlength="1000"></textarea>
+                  <mat-hint>{{expedient.controls.work_area.value?.length}}/1000</mat-hint>
+                  <mat-error *ngIf="expedient.controls.work_area.hasError('required')">El campo es requerido</mat-error>
+                  <mat-error *ngIf="expedient.controls.work_area.hasError('mexlength')">Máximo 1000
+                    caractéres</mat-error>
+                  <mat-error *ngIf="expedient.controls.work_area.hasError('pattern')">Solo caractéres
+                    alfanuméricos</mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+            <div>
+              <button mat-button matStepperNext>Siguiente</button>
+            </div>
+          </form>
+        </mat-step>
+        <!--SIGNIFICANT EVENTS-->
+        <mat-step [stepControl]="expedient">
+          <form [formGroup]="expedient">
+            <ng-template matStepLabel>Eventos Significativos</ng-template>
+            <div class="row">
+              <div class="col-12 col-md-12 col-lg-12">
+                <mat-form-field>
+                  <mat-label>Eventos significativos</mat-label>
+                  <textarea matInput rows="8" formControlName="significative_events" required
+                    maxlength="1000"></textarea>
+                  <mat-hint>{{expedient.controls.significative_events.value?.length}}/1000</mat-hint>
+                  <mat-error *ngIf="expedient.controls.significative_events.hasError('required')">El campo es
+                    requerido</mat-error>
+                  <mat-error *ngIf="expedient.controls.significative_events.hasError('mexlength')">Máximo 1000
+                    caractéres</mat-error>
+                  <mat-error *ngIf="expedient.controls.significative_events.hasError('pattern')">Solo caractéres
+                    alfanuméricos</mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+            <div>
+              <button mat-button matStepperNext>Siguiente</button>
+            </div>
+          </form>
+        </mat-step>
+        <!--PSYCHOSEXUAL DEVELOPMENT-->
+        <mat-step [stepControl]="expedient">
+          <form [formGroup]="expedient">
+            <ng-template matStepLabel>Desarrollo Psicosexual</ng-template>
+            <div class="row">
+              <div class="col-12 col-md-12 col-lg-12">
+                <mat-form-field>
+                  <mat-label>Desarrollo psicosexual</mat-label>
+                  <textarea matInput rows="8" formControlName="psychosexual_development" required
+                    maxlength="1000"></textarea>
+                  <mat-hint>{{expedient.controls.psychosexual_development.value?.length}}/1000</mat-hint>
+                  <mat-error *ngIf="expedient.controls.psychosexual_development.hasError('required')">El campo es
+                    requerido</mat-error>
+                  <mat-error *ngIf="expedient.controls.psychosexual_development.hasError('mexlength')">Máximo 1000
+                    caractéres</mat-error>
+                  <mat-error *ngIf="expedient.controls.psychosexual_development.hasError('pattern')">Solo caractéres
+                    alfanuméricos</mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+            <div>
+              <button mat-button matStepperNext>Siguiente</button>
+            </div>
+          </form>
+        </mat-step>
+        <!--FAMILIOGRAM-->
+        <mat-step [stepControl]="expedient">
+          <form [formGroup]="expedient">
+            <ng-template matStepLabel>Familiograma</ng-template>
+            <div class="row">
+              <div class="col-12 col-md-12 col-lg-12">
+                <mat-form-field>
+                  <mat-label>Familiograma</mat-label>
+                  <textarea matInput rows="8" formControlName="familiogram" required maxlength="1000"></textarea>
+                  <mat-hint>{{expedient.controls.familiogram.value?.length}}/1000</mat-hint>
+                  <mat-error *ngIf="expedient.controls.familiogram.hasError('required')">El campo es
+                    requerido</mat-error>
+                  <mat-error *ngIf="expedient.controls.familiogram.hasError('mexlength')">Máximo 1000
+                    caractéres</mat-error>
+                  <mat-error *ngIf="expedient.controls.familiogram.hasError('pattern')">Solo caractéres
+                    alfanuméricos</mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+            <div>
+              <button mat-button matStepperNext>Siguiente</button>
+            </div>
+          </form>
+        </mat-step>
+        <!--RELATIONSHIP AND FAMILY AREA-->
+        <mat-step [stepControl]="expedient">
+          <form [formGroup]="expedient">
+            <ng-template matStepLabel>Área Familiar y De Realción</ng-template>
+            <div class="row">
+              <div class="col-12 col-md-12 col-lg-12">
+                <mat-form-field>
+                  <mat-label>Área familiar y de realción</mat-label>
+                  <textarea matInput rows="8" formControlName="relationship_and_family_area" required
+                    maxlength="1000"></textarea>
+                  <mat-hint>{{expedient.controls.relationship_and_family_area.value?.length}}/1000</mat-hint>
+                  <mat-error *ngIf="expedient.controls.relationship_and_family_area.hasError('required')">El campo es
+                    requerido</mat-error>
+                  <mat-error *ngIf="expedient.controls.relationship_and_family_area.hasError('mexlength')">Máximo 1000
+                    caractéres</mat-error>
+                  <mat-error *ngIf="expedient.controls.relationship_and_family_area.hasError('pattern')">Solo caractéres
+                    alfanuméricos</mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+            <div>
+              <button mat-button matStepperNext>Siguiente</button>
+            </div>
+          </form>
+        </mat-step>
+        <!--FAMILY MAPPING-->
+        <mat-step [stepControl]="expedient">
+          <form [formGroup]="expedient">
+            <ng-template matStepLabel>Mapeo Familiar</ng-template>
+            <div class="row">
+              <div class="col-12 col-md-12 col-lg-12">
+                <mat-form-field>
+                  <mat-label>Mapeo Familiar</mat-label>
+                  <textarea matInput rows="8" formControlName="family_mapping" required maxlength="1000"></textarea>
+                  <mat-hint>{{expedient.controls.family_mapping.value?.length}}/1000</mat-hint>
+                  <mat-error *ngIf="expedient.controls.family_mapping.hasError('required')">El campo es
+                    requerido</mat-error>
+                  <mat-error *ngIf="expedient.controls.family_mapping.hasError('mexlength')">Máximo 1000
+                    caractéres</mat-error>
+                  <mat-error *ngIf="expedient.controls.family_mapping.hasError('pattern')">Solo caractéres
+                    alfanuméricos</mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+            <div>
+              <button mat-button matStepperNext>Siguiente</button>
+            </div>
+          </form>
+        </mat-step>
+        <!--DIAGNOSTIC FAMILY IMPRESIONS-->
+        <mat-step [stepControl]="expedient">
+          <form [formGroup]="expedient">
+            <ng-template matStepLabel>Impresiones Diagnósticas De La Familia</ng-template>
+            <div class="row">
+              <div class="col-12 col-md-12 col-lg-12">
+                <mat-form-field>
+                  <mat-label>Impresiones diagnosticas de la familia</mat-label>
+                  <textarea matInput rows="8" formControlName="family_diagnostic_impressions" required maxlength="1000"></textarea>
+                  <mat-hint>{{expedient.controls.family_diagnostic_impressions.value?.length}}/1000</mat-hint>
+                  <mat-error *ngIf="expedient.controls.family_diagnostic_impressions.hasError('required')">El campo es
+                    requerido</mat-error>
+                  <mat-error *ngIf="expedient.controls.family_diagnostic_impressions.hasError('mexlength')">Máximo 1000
+                    caractéres</mat-error>
+                  <mat-error *ngIf="expedient.controls.family_diagnostic_impressions.hasError('pattern')">Solo caractéres
+                    alfanuméricos</mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+            <div>
+              <button mat-button matStepperNext>Siguiente</button>
+            </div>
+          </form>
+        </mat-step>
+        <!--FAMILY HIPOTESI-->
+        <mat-step [stepControl]="expedient">
+          <form [formGroup]="expedient">
+            <ng-template matStepLabel>Hipotesis Familiar</ng-template>
+            <div class="row">
+              <div class="col-12 col-md-12 col-lg-12">
+                <mat-form-field>
+                  <mat-label>Hipotesis familiar</mat-label>
+                  <textarea matInput rows="8" formControlName="family_hypothesis" required maxlength="1000"></textarea>
+                  <mat-hint>{{expedient.controls.family_hypothesis.value?.length}}/1000</mat-hint>
+                  <mat-error *ngIf="expedient.controls.family_hypothesis.hasError('required')">El campo es
+                    requerido</mat-error>
+                  <mat-error *ngIf="expedient.controls.family_hypothesis.hasError('mexlength')">Máximo 1000
+                    caractéres</mat-error>
+                  <mat-error *ngIf="expedient.controls.family_hypothesis.hasError('pattern')">Solo caractéres
+                    alfanuméricos</mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+            <div>
+              <button mat-button matStepperNext>Siguiente</button>
+            </div>
+          </form>
+        </mat-step>
+        <!--MIND TEST-->
+        <mat-step [stepControl]="expedient">
+          <form [formGroup]="expedient">
+            <ng-template matStepLabel>Examen Mental</ng-template>
+            <div class="row">
+              <div class="col-12 col-md-12 col-lg-12">
+                <mat-form-field>
+                  <mat-label>Examen mental</mat-label>
+                  <textarea rows="8" matInput formControlName="mind_test" required maxlength="1000"></textarea>
+                  <mat-hint>{{expedient.controls.mind_test.value?.length}}/1000</mat-hint>
+                  <mat-error *ngIf="expedient.controls.mind_test.hasError('required')">El campo es requerido</mat-error>
+                  <mat-error *ngIf="expedient.controls.mind_test.hasError('mexlength')">Máximo 1000
+                    caractéres</mat-error>
+                  <mat-error *ngIf="expedient.controls.mind_test.hasError('pattern')">Solo caractéres
+                    alfanuméricos</mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+            <div>
+              <button mat-button matStepperNext>Siguiente</button>
+            </div>
+          </form>
+        </mat-step>
+        <!--DIAGNOSTIC INDICATIONS-->
+        <mat-step [stepControl]="expedient">
+          <form [formGroup]="expedient">
+            <ng-template matStepLabel>Indicaciones Diagnosticas</ng-template>
+            <div class="row">
+              <div class="col-12 col-md-12 col-lg-12">
+                <mat-form-field>
+                  <mat-label>Indicaciones diagnosticas</mat-label>
+                  <textarea rows="8" matInput formControlName="diagnostic_indications" required maxlength="1000"></textarea>
+                  <mat-hint>{{expedient.controls.diagnostic_indications.value?.length}}/1000</mat-hint>
+                  <mat-error *ngIf="expedient.controls.diagnostic_indications.hasError('required')">El campo es
+                    requerido</mat-error>
+                  <mat-error *ngIf="expedient.controls.diagnostic_indications.hasError('mexlength')">Máximo 1000
+                    caractéres</mat-error>
+                  <mat-error *ngIf="expedient.controls.diagnostic_indications.hasError('pattern')">Solo caractéres
+                    alfanuméricos</mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+            <div>
+              <button mat-button matStepperNext>Siguiente</button>
+            </div>
+          </form>
+        </mat-step>
+        <!--DIAGNOSTIC IMPREISONS WITH DCM ADN CIE-->
+        <mat-step [stepControl]="expedient">
+          <form [formGroup]="expedient">
+            <ng-template matStepLabel>Impresiones Diagnosticas Con DCM y CIE</ng-template>
+            <!--DIAGNOSTIC IMPREISONS INPUS-->
+            <div class="row d-flex justify-content-center">
+              <div class="col-12 col-md-2 col-lg-2">
+                <mat-form-field>
+                  <mat-label>Eje</mat-label>
+                  <input matInput [formControl]="axis" required maxlength="50">
+                  <mat-hint>{{axis.value?.length}}/50</mat-hint>
+                  <mat-error *ngIf="axis.hasError('required') && axis.touched">El campo es
+                    requerido</mat-error>
+                  <mat-error *ngIf="axis.hasError('mexlength')  && axis.touched">Máximo 50
+                    caractéres</mat-error>
+                  <mat-error *ngIf="axis.hasError('pattern')  && axis.touched">Solo caractéres
+                    alfabéticos</mat-error>
+                </mat-form-field>
+              </div>
+              <div class="col-12 col-md-2 col-lg-2">
+                <mat-form-field>
+                  <mat-label>DCM</mat-label>
+                  <input matInput [formControl]="dcm" required maxlength="50">
+                  <mat-hint>{{dcm.value?.length}}/50</mat-hint>
+                  <mat-error *ngIf="dcm.hasError('required') && dcm.touched">El campo es
+                    requerido</mat-error>
+                  <mat-error *ngIf="dcm.hasError('mexlength')  && dcm.touched">Máximo 50
+                    caractéres</mat-error>
+                  <mat-error *ngIf="dcm.hasError('pattern')  && dcm.touched">Solo caractéres
+                    alfabéticos</mat-error>
+                </mat-form-field>
+              </div>
+              <div class="col-12 col-md-2 col-lg-2">
+                <mat-form-field>
+                  <mat-label>CIE</mat-label>
+                  <input matInput [formControl]="cie" required maxlength="50">
+                  <mat-hint>{{cie.value?.length}}/50</mat-hint>
+                  <mat-error *ngIf="cie.hasError('required') && cie.touched">El campo es
+                    requerido</mat-error>
+                  <mat-error *ngIf="cie.hasError('mexlength')  && cie.touched">Máximo 50
+                    caractéres</mat-error>
+                  <mat-error *ngIf="cie.hasError('pattern')  && cie.touched">Solo caractéres
+                    alfabéticos</mat-error>
+                </mat-form-field>
+              </div>
+              <div class="col-12 col-md-2 col-lg-2">
+                <mat-form-field>
+                  <mat-label>Transtorno</mat-label>
+                  <input matInput [formControl]="transtorn" required maxlength="50">
+                  <mat-hint>{{transtorn.value?.length}}/50</mat-hint>
+                  <mat-error *ngIf="transtorn.hasError('required') && cie.touched">El campo es
+                    requerido</mat-error>
+                  <mat-error *ngIf="transtorn.hasError('mexlength')  && cie.touched">Máximo 50
+                    caractéres</mat-error>
+                  <mat-error *ngIf="transtorn.hasError('pattern')  && cie.touched">Solo caractéres
+                    alfabéticos</mat-error>
+                </mat-form-field>
+              </div>
+              <div class="col-2 col-md-2">
+                <button mat-fab class="bg-light text-dark" [disabled]="cie.value == ''  || dcm.value == '' || axis.value == '' || transtorn.value == '' "
+                  (click)="addItemToControlArray('diagnostic_impresions_whith_dcm_and_cie',['axis','dcm','cie','transtorn'],[axis,dcm,cie,transtorn])">
+                  <mat-icon>add</mat-icon>
+                </button>
+              </div>
+            </div>
+            <!--SINTOMS ENABLE SHOW ARRAY SECTION-->
+            <div class="row d-flex justify-content-between mt-2">
+              <div class="col-12 col-md-6 d-flex justify-content-center">
+                <span>{{expedient.controls.diagnostic_impresions_whith_dcm_and_cie.value.length}} impresiones agregadas.</span>
+              </div>
+              <div class="col-12 col-md-6 d-flex justify-content-center">
+                <mat-checkbox [disabled]="expedient.controls.diagnostic_impresions_whith_dcm_and_cie.length == 0" [checked]="showDiagnosticImpresionsWithDcmAndCie == true"
+                  (change)="showDiagnosticImpresionsWithDcmAndCie = !showDiagnosticImpresionsWithDcmAndCie">Mostrar impresiones</mat-checkbox>
+              </div>
+            </div>
+            <!--SINTOMS ARRAY SECTION-->
+            <ng-container formArrayName="diagnostic_impresions_whith_dcm_and_cie"
+              *ngIf="(expedient.controls.diagnostic_impresions_whith_dcm_and_cie.length > 0) && showDiagnosticImpresionsWithDcmAndCie == true">
+              <mat-card style="width: 100%; max-height: 250px!important; overflow: auto;">
+                <mat-card-title class="mt-2 d-flex justify-content-center align-items-center">Impresiones Diagnosticas Agregadas</mat-card-title>
+                <mat-card-content class="mt-4 p-2">
+                  <div class="row d-flex justify-content-around align-items-center"
+                    *ngFor="let control of this.expedient.controls.diagnostic_impresions_whith_dcm_and_cie.controls;index as i" [formGroupName]="i">
+                    <div class="row d-flex justify-content-center">
+                      <div class="col-12 col-md-2 col-lg-2">
+                        <mat-form-field>
+                          <mat-label>Eje</mat-label>
+                          <input matInput formControlName="axis" required maxlength="50">
+                          <mat-hint>{{getWrotenLength('diagnostic_impresions_whith_dcm_and_cie','axis',i)}}/50</mat-hint>
+                          <mat-error *ngIf="hasError('diagnostic_impresions_whith_dcm_and_cie','axis',i,'required')">El campo es requerido</mat-error>
+                        </mat-form-field>
+                      </div>
+                      <div class="col-12 col-md-2 col-lg-2">
+                        <mat-form-field>
+                          <mat-label>DCM</mat-label>
+                          <input matInput formControlName="dcm" required maxlength="50">
+                          <mat-hint>{{getWrotenLength('diagnostic_impresions_whith_dcm_and_cie','dcm',i)}}/50</mat-hint>
+                          <mat-error *ngIf="hasError('diagnostic_impresions_whith_dcm_and_cie','dcm',i,'required')">El campo es requerido</mat-error>
+                        </mat-form-field>
+                      </div>
+                      <div class="col-12 col-md-2 col-lg-2">
+                        <mat-form-field>
+                          <mat-label>CIE</mat-label>
+                          <input matInput formControlName="cie" required maxlength="50">
+                          <mat-hint>{{getWrotenLength('diagnostic_impresions_whith_dcm_and_cie','cie',i)}}/50</mat-hint>
+                          <mat-error *ngIf="hasError('diagnostic_impresions_whith_dcm_and_cie','cie',i,'required')">El campo es requerido</mat-error>
+                        </mat-form-field>
+                      </div>
+                      <div class="col-12 col-md-2 col-lg-2">
+                        <mat-form-field>
+                          <mat-label>Transtorno</mat-label>
+                          <input matInput formControlName="transtorn" required maxlength="50">
+                          <mat-hint>{{getWrotenLength('diagnostic_impresions_whith_dcm_and_cie','transtorn',i)}}/50</mat-hint>
+                          <mat-error *ngIf="hasError('diagnostic_impresions_whith_dcm_and_cie','transtorn',i,'required')">El campo es requerido</mat-error>
+                        </mat-form-field>
+                      </div>
+                      <div class="col-2 col-md-2 d-flex justify-content-center align-items-center">
+                        <button mat-fab color="warn"
+                          (click)="deleteItemFromArray(i,'diagnostic_impresions_whith_dcm_and_cie')"><mat-icon>delete</mat-icon>
+                        </button>
+                      </div>
+                    </div>
+
+                  </div>
+                </mat-card-content>
+              </mat-card>
+            </ng-container>
+            <div>
+              <button mat-button matStepperNext>Siguiente</button>
+            </div>
+          </form>
+        </mat-step>
+        <!--THERAPEUTIC FOCUS-->
+        <mat-step [stepControl]="expedient">
+          <form [formGroup]="expedient">
+            <ng-template matStepLabel>Foco Terapéutico</ng-template>
+            <div class="row">
+              <div class="col-12 col-md-12 col-lg-12">
+                <mat-form-field>
+                  <mat-label>Foco terapéutico</mat-label>
+                  <textarea rows="8" matInput formControlName="therapeutic_focus" required maxlength="1000"></textarea>
+                  <mat-hint>{{expedient.controls.therapeutic_focus.value?.length}}/1000</mat-hint>
+                  <mat-error *ngIf="expedient.controls.therapeutic_focus.hasError('required')">El campo es
+                    requerido</mat-error>
+                  <mat-error *ngIf="expedient.controls.therapeutic_focus.hasError('mexlength')">Máximo 1000
+                    caractéres</mat-error>
+                  <mat-error *ngIf="expedient.controls.therapeutic_focus.hasError('pattern')">Solo caractéres
+                    alfanuméricos</mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+            <div>
+              <button mat-button matStepperNext>Siguiente</button>
+            </div>
+          </form>
+        </mat-step>
+        <!--THERAPEUTICA MODALITY-->
+        <mat-step [stepControl]="expedient">
+          <form [formGroup]="expedient">
+            <ng-template matStepLabel>Modalida Terapeutica</ng-template>
+            <div class="row d-flex justify-content-center">
+              <div class="col-12 col-md-6 d-flex justify-content-center">
+                <mat-form-field>
+                  <mat-label>Modalidades</mat-label>
+                  <mat-select [formControl]="therapeutic_modality_aux">
+                    <mat-option *ngFor="let modality of therapeutic_modality_options" [value]="modality.value">
+                      {{modality.description}}
+                    </mat-option>
+                  </mat-select>
+                  <mat-error *ngIf="expedient.controls.therapeutic_modality.hasError('required')"></mat-error>
+                </mat-form-field>
+              </div>
+              <div class="col-12 col-md-12 col-lg-12">
+                <mat-form-field>
+                  <mat-label>Fundamente</mat-label>
+                  <textarea matInput rows="8" [formControl]="therapeutic_modality_fundament" required
+                    maxlength="1000"></textarea>
+                  <mat-hint>{{therapeutic_modality_fundament.value.length}}/1000</mat-hint>
+                  <mat-error *ngIf="therapeutic_modality_fundament.hasError('required')">El campo es
+                    requerido</mat-error>
+                  <mat-error *ngIf="therapeutic_modality_fundament.hasError('mexlength')">Máximo 1000
+                    caractéres</mat-error>
+                  <mat-error *ngIf="therapeutic_modality_fundament.hasError('pattern')">Solo caractéres
+                    alfanuméricos</mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+            <div>
+              <button mat-button matStepperNext>Siguiente</button>
+            </div>
+          </form>
+
+        </mat-step>
+        <!--THERAPEUTIC OBEJTIVE-->
+        <mat-step [stepControl]="expedient">
+          <form [formGroup]="expedient">
+            <ng-template matStepLabel>Objetivo Terapeutico</ng-template>
+            <div class="row">
+              <div class="col-12 col-md-12 col-lg-12">
+                <mat-form-field>
+                  <mat-label>Objetivo terapeutico</mat-label>
+                  <textarea rows="8" matInput formControlName="therapeutic_objective" required maxlength="1000"></textarea>
+                  <mat-hint>{{expedient.controls.therapeutic_objective.value?.length}}/1000</mat-hint>
+                  <mat-error *ngIf="expedient.controls.therapeutic_objective.hasError('required')">El campo es
+                    requerido</mat-error>
+                  <mat-error *ngIf="expedient.controls.therapeutic_objective.hasError('mexlength')">Máximo 1000
+                    caractéres</mat-error>
+                  <mat-error *ngIf="expedient.controls.therapeutic_objective.hasError('pattern')">Solo caractéres
+                    alfanuméricos</mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+            <div>
+              <button mat-button matStepperNext>Siguiente</button>
+            </div>
+          </form>
+        </mat-step>
+        <!--THERAPEUTIC STRATEGIES-->
+        <mat-step [stepControl]="expedient">
+          <form [formGroup]="expedient">
+            <ng-template matStepLabel>Estrategias Terapéuticas Segun Objetivo</ng-template>
+            <div class="row">
+              <div class="col-12 col-md-12 col-lg-12">
+                <mat-form-field>
+                  <mat-label>Estrategias terapéuticas segun objetivo</mat-label>
+                  <textarea rows="8" matInput formControlName="therapeutic_strategies" required maxlength="1000"></textarea>
+                  <mat-hint>{{expedient.controls.therapeutic_strategies.value?.length}}/1000</mat-hint>
+                  <mat-error *ngIf="expedient.controls.therapeutic_strategies.hasError('required')">El campo es
+                    requerido</mat-error>
+                  <mat-error *ngIf="expedient.controls.therapeutic_strategies.hasError('mexlength')">Máximo 1000
+                    caractéres</mat-error>
+                  <mat-error *ngIf="expedient.controls.therapeutic_strategies.hasError('pattern')">Solo caractéres
+                    alfanuméricos</mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+            <div>
+              <button mat-button matStepperNext>Siguiente</button>
+            </div>
+          </form>
+        </mat-step>
+        <!--THERAPEUTIC PRONOSTIC-->
+        <mat-step [stepControl]="expedient">
+          <form [formGroup]="expedient">
+            <ng-template matStepLabel>Pronosicto Terapéutico</ng-template>
+            <div class="row">
+              <div class="col-12 col-md-12 col-lg-12">
+                <mat-form-field>
+                  <mat-label>Pronostico terapéutico</mat-label>
+                  <textarea rows="8" matInput formControlName="therapeutic_pronostic" required maxlength="1000"></textarea>
+                  <mat-hint>{{expedient.controls.therapeutic_pronostic.value?.length}}/1000</mat-hint>
+                  <mat-error *ngIf="expedient.controls.therapeutic_pronostic.hasError('required')">El campo es
+                    requerido</mat-error>
+                  <mat-error *ngIf="expedient.controls.therapeutic_pronostic.hasError('mexlength')">Máximo 1000
+                    caractéres</mat-error>
+                  <mat-error *ngIf="expedient.controls.therapeutic_pronostic.hasError('pattern')">Solo caractéres
+                    alfanuméricos</mat-error>
+                </mat-form-field>
+              </div>
+            </div>
+            <div>
+              <button mat-button matStepperNext>Siguiente</button>
+            </div>
+          </form>
+        </mat-step>
+        <mat-step>
+          <ng-template matStepLabel>Fin</ng-template>
+          <p class="text-success mt-2">Expediente completo.</p>
+          <div>
+            <button mat-button matStepperPrevious>Back</button>
+          </div>
+        </mat-step>
+      </mat-stepper>
+      <mat-card-actions class="row d-flex justify-content-center">
+        <div class="col-12 d-flex justify-content-center">
+          <button mat-raised-button style="width: 220px; font-size: 18px;"  (click)="validateStatus()">
+            Guardar
+          </button>
+        </div>
+      </mat-card-actions>
+    </mat-card-content>
+  </mat-card>
+</div>

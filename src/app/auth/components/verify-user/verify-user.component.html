@@ -1,0 +1,32 @@
+<div class="main row d-flex justify-content-center ">
+    <div class="row d-flex justify-content-center">
+        <img src="../../../../assets/images/SoftZacLogo_2.png" alt="" srcset="" class="img-fluid" id="logo">
+    </div>
+    <div class="col-12 col-sm-8 col-lg-8">
+        <mat-card>
+            <mat-card-title class="row d-flex justify-content-center p-3">Ingrese el correo</mat-card-title>
+            <mat-card-content class="row d-flex justify-content-center mt-2 mb-2">
+                <div class="col-8">
+                    <mat-form-field>
+                        <mat-label>Correo</mat-label>
+                        <input type="email" matInput [formControl]="email" maxlength="50">
+                        <mat-hint>{{email.value?.length}} / 50</mat-hint>
+                        <mat-error *ngIf="email.hasError('required')">El campo es requerido</mat-error>
+                        <mat-error *ngIf="email.hasError('email')">Ingrese un correo valido</mat-error>
+                        <mat-error *ngIf="email.hasError('maxlength')">Máximo 60 caractéres</mat-error>
+                    </mat-form-field>
+                </div>
+            </mat-card-content>
+            <mat-card-actions class="row d-flex justify-content-around p-3">
+                <button mat-raised-button class="col-10  col-sm-4 col-md-4 bg-light text-dark " (click)="redirect()">
+                    Iniciar Sesión
+                </button>
+                <button mat-raised-button class="col-10 mt-2 col-sm-4 col-md-4 bg-light text-dark"  (click)="verifyUser()">
+                    Restablecer contraseña
+                </button>
+            </mat-card-actions>
+        </mat-card>
+    </div>
+
+
+</div>

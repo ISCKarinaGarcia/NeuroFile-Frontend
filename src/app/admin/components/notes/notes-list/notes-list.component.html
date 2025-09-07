@@ -1,0 +1,82 @@
+<div class="row d-flex justify-content-center mt-2">
+  <!--NEW NOTE BUTTON-->
+  <div class="col-12 d-flex justify-content-center mt-2 mb-2 p-2">
+    <button mat-raised-button (click)="openDialogNewNote('500','500')" style="width: 220px; font-size: 18px;">
+      Nueva Nota
+    </button>
+  </div>
+  <!--NOTES TABLE-->
+  <div class="col-12 col-md-10 mt-2">
+    <mat-card>
+      <mat-card-title class="d-flex justify-content-center p-2 mt-2" style="font-size: 24px; font-weight: 500;">Notas Clínicas</mat-card-title>
+      <mat-card-content>
+        <!--FILTER NOTES-->
+        <div class="row d-flex justify-content-center mt-3" style="width: 100%;">
+          <div class="col-12 col-md-4 d-flex justify-content-center align-items-center">
+            <mat-form-field>
+              <mat-label>Desde</mat-label>
+              <input matInput [matDatepicker]="picker" [(ngModel)]="clinicals_notes_filter.start_date">
+              <mat-hint>mm/dd/aaaa</mat-hint>
+              <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+              <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field>
+          </div>
+          <div class="col-12 col-md-4 d-flex justify-content-center align-items-center">
+            <mat-form-field>
+              <mat-label>Hasta</mat-label>
+              <input matInput [matDatepicker]="picker1" [(ngModel)]="clinicals_notes_filter.end_date">
+              <mat-hint>mm/dd/aaaa</mat-hint>
+              <mat-datepicker-toggle matIconSuffix [for]="picker1"></mat-datepicker-toggle>
+              <mat-datepicker #picker1></mat-datepicker>
+            </mat-form-field>
+          </div>
+          <div class="col-12 col-md-2 d-flex justify-content-center align-items-center">
+            <button mat-fab class="bg-light text-dark" (click)="search()">
+              <mat-icon>search</mat-icon>
+            </button>
+          </div>
+        </div>
+        <div class="table-responsive" *ngIf="clinical_notes.length > 0">
+          <table class="table table-hover">
+            <thead>
+              <tr>
+                <th>Id</th>
+                <th>Fecha</th>
+                <th>Ver</th>
+                <th>Eliminar</th>
+                <th>Exportar</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let note of clinical_notes; index as i">
+                <td>{{note.id}}</td>
+                <td>{{note.fecha}}</td>
+                <td>
+                  <button mat-fab class="bg-light text-dark" (click)="openDialogViewNote('500','500',note.id)"
+                    matTooltip="Ver expediente">
+                    <mat-icon>visibility</mat-icon>
+                  </button>
+                </td>
+                <td>
+                  <button mat-fab class="bg-light text-dark" (click)="deleteNote(note.id)" matTooltip="Eliminar">
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </td>
+                <td>
+                  <button mat-fab class="bg-danger text-white" (click)="export(note)" matTooltip="Exportar a PDF">
+                    <mat-icon>picture_as_pdf</mat-icon>
+                  </button>
+                </td>
+
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div *ngIf="clinical_notes.length  == 0" style="width: 100%;" class="p-3 mt-2 mb-2">
+          <span class="row d-flex justify-content-center" style="font-size: 22px; font-weight: 500;">No existen notas
+            clínicas</span>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

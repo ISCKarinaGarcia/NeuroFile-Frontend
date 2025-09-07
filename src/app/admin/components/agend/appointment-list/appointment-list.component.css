@@ -1,0 +1,21 @@
+mat-form-field{
+    width: 100%;
+}
+
+.table-responsive{
+    width: 100%!important;
+
+}
+
+table{
+    width: 100%!important;
+}
+
+td{
+    text-align: center;
+}
+
+th{
+    text-align: center;
+
+}

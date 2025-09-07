@@ -1,0 +1,17 @@
+/* You can add global styles to this file, and also import other style files */
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+
+.actionButton{
+    background-color: #023e8a!important;
+    color: whitesmoke!important;
+}
+
+
+mat-toolbar,
+.mat-step-icon{
+    background-color: #023e8a!important;
+    z-index: 10!important;
+}

@@ -1,0 +1,91 @@
+
+<div class="mian">
+    <div class="row d-flex justify-content-center align-items-center">
+        <div class="col-12 col-sm-4 col-md-6 d-flex justify-content-center align-items-center mt-2 p-2">
+            <button mat-raised-button (click)="openDialogNewAgent('500','500')" style="width: 250px; font-size: 20px;" >Crear usuario</button>
+        </div>
+    </div>
+    <div class="row d-flex justify-content-center mt-2 ">
+        <mat-card class="col-12 col-sm-11 col-md-11 p-2">
+            <mat-card-title class="d-flex justify-content-center align-items-center p-2">Usuarios</mat-card-title>
+            
+            <mat-card-content>
+                <div class="row d-flex justify-content-center mt-2">
+                    <mat-card class="col-12 p-1">
+                        <div class="row d-flex justify-content-center justify-content-md-between">
+                            <div class="col-10 col-sm-3 col-md-2 d-flex justify-content-center align-items-center">
+                                <mat-form-field>
+                                    <mat-label>Nombre</mat-label>
+                                    <input matInput [formControl]="name">
+                                </mat-form-field>
+                            </div>
+                            <div class="col-10 col-sm-3 col-md-2 d-flex justify-content-center align-items-center">
+                                <mat-form-field>
+                                    <mat-label>Apellido Paterno</mat-label>
+                                    <input matInput [formControl]="lastname">
+                                </mat-form-field>
+                            </div>
+                            <div class="col-10 col-sm-3 col-md-2 d-flex justify-content-center align-items-center">
+                                <mat-form-field>
+                                    <mat-label>Apellido Materno</mat-label>
+                                    <input matInput [formControl]="second_lastname">
+                                </mat-form-field>
+                            </div>
+                            <div class="col-10 col-sm-3 col-md-2 d-flex justify-content-center align-items-center">
+                                <mat-form-field>
+                                    <mat-select [formControl]="status_aux">
+                                        <mat-option *ngFor="let status of status_options" [value]="status.value">
+                                          {{status.description}}
+                                        </mat-option>
+                                      </mat-select>
+                                </mat-form-field>
+                            </div>
+                            <div class="col-10 col-sm-2 col-md-1 d-flex justify-content-center align-items-center">
+                                <button mat-fab class="bg-light text-dark" (click)="applyFilters()" matTooltip="Buscar"><mat-icon>search</mat-icon></button>
+                            </div>
+                        </div>
+                        <mat-card-content class="mt-2">
+                            <div class="table-responsive">
+                                <table class="table table-hover">
+                                    <thead>
+                                        <tr>
+                                        <th>Nombre</th>
+                                        <th>Apellido Paterno</th>
+                                        <th>Apellido Materno</th>
+                                        <th>Rol</th>
+                                        <th>Estatus</th>
+                                        <th>Editar</th>
+                                        <th>Eliminar</th>
+
+                                    </tr>
+                                    </thead>
+                                    <tbody *ngFor="let user of users; index as i;">
+                                        <tr>
+                                            <td>{{user.nombre}}</td>
+                                            <td>{{user.apellido_paterno}}</td>
+                                            <td>{{user.apellido_materno}}</td>
+                                            <td>{{user.rol}}</td>
+                                            <td *ngIf="user.estatus == 1">Activo</td>
+                                            <td *ngIf="user.estatus == 0">Inactivo</td>
+                                            <td>
+                                                <button mat-fab matTooltip="Editar" class="bg-light text-dark" (click)="openDialogEditUser('500','500',user.id)">
+                                                    <mat-icon class="text-dark">edit</mat-icon>
+                                                </button>
+                                            </td>
+                                            <td>
+                                                <button mat-fab matTooltip="Eliminar" class="bg-light text-dark"(click)="deleteUser(user.id)">
+                                                    <mat-icon class="text-dark">delete</mat-icon>
+                                                </button>
+                                            </td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </mat-card-content>
+                    </mat-card>
+                </div>
+            </mat-card-content>
+        </mat-card>
+    </div>
+</div>

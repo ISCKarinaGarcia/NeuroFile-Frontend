@@ -1,0 +1,50 @@
+<mat-sidenav-container class="sidenav-container" >
+  <mat-sidenav #drawer class="sidenav" fixedInViewport
+      [attr.role]="(isHandset$ | async) ? 'dialog' : 'navigation'"
+      [mode]="(isHandset$ | async) ? 'over' : 'side'"
+      [opened]="(isHandset$ | async) === true" style="width: 350px;">
+    <div class="row mt-4" style="width: 100%;">
+      <div class="col-12 d-flex justify-content-center align-items-center">
+        <img src="../../../../../assets/images/profile.png" alt="" class="image-fluid">
+      </div>
+      <div class="col-12 d-flex justify-content-center mt-2">
+        <span style="font-weight: 500;"><b>Usuario: </b>{{user.name}} {{user.lastname}}</span>
+      </div>
+      <div class="col-12 d-flex justify-content-center">
+        <span style="font-weight: 500;"><b>Rol: </b>{{user.rol}}</span>
+      </div>
+    </div>
+    <mat-nav-list *ngIf="user.rol == 'Superusuario' ">
+      <a mat-list-item routerLink="./agenda">Agenda</a>
+      <a mat-list-item routerLink="./expedientes">Expedientes</a>
+      <a mat-list-item routerLink="./usuarios">Usuarios</a>
+      <a mat-list-item href="#" (clikc)="logout()">Cerrar sesión</a>
+    </mat-nav-list>
+    <mat-nav-list *ngIf="user.rol != 'Superusuario' ">
+      <a mat-list-item routerLink="./agenda">Agenda</a>
+      <a mat-list-item routerLink="./expedientes">Expedientes</a>
+      <a mat-list-item href="#" (clikc)="logout()">Cerrar sesión</a>
+    </mat-nav-list>
+    <div class="col-12 d-flex align-items-center justify-content-center">
+      <img src="../../../../../assets/images/SoftZacLogo_2.png" alt="" class="image-fluid" id="logo">
+    </div>
+  </mat-sidenav>
+  <mat-sidenav-content >
+    <mat-toolbar color="primary" style="height: 90px;">
+      <button
+        type="button"
+        aria-label="Toggle sidenav"
+        mat-icon-button
+        (click)="drawer.toggle()">
+        <mat-icon aria-label="Side nav toggle icon">menu</mat-icon>
+      </button>
+      <div class="row" style="width: 100%;">
+        <div class="col-12 d-flex align-items-center justify-content-center">
+          <span style="text-justify:auto;">Sistema Integral De Gestión De Expedientes Clínicos</span>
+        </div>
+      </div>
+    </mat-toolbar>
+    <!-- Add Content Here -->
+    <router-outlet></router-outlet>
+  </mat-sidenav-content>
+</mat-sidenav-container>
